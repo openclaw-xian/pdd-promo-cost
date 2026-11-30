@@ -111,3 +111,9 @@ node <skill目录>/run.mjs <config.json>
 ## 版本
 
 - `VERSION` / `CHANGELOG.md`；改版维护按 `references/implementation.md` 的「维护指南」。
+
+## 并发模型
+
+- `run.mjs` 按 `concurrency` 并行跑店铺；每店一个 job、一个 space + 一个 page。
+- 同一 profile 不要跑多个推广费用 job；一个 profile 只对应一个店铺。
+- 并发结果按店铺独立，失败不伪造成功。
